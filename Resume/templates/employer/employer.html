@@ -1,0 +1,56 @@
+{% extends 'global/navigation.html' %}
+
+{% load static %}
+
+{% block content %}
+<!-- Employer List -->
+<article class='container py-3'>
+
+    <section class='row bg-light' id='employerList'>
+
+        <div class='col-12'>
+
+            <h4 id='empHeader'>Employers</h4>
+
+            {% if employment.exists %}
+
+                {% for e in employment.all %}
+
+                    <div class='my-3' id='empJobHeader'>
+
+                        <div class='row'>
+
+                            <div class='col-auto'>
+                                <h5 class='mb-0 d-inline'>{{ e.job_Title }}</h5>
+                                <p class='mb-0 d-inline'>/&ensp;{{ e.job_Employer }}</p>
+                            </div>
+
+                            <div class='col-auto'>
+                                <small class='text-muted d-inline'>{{ e.job_Duration }}</small>
+                                <small class='text-muted d-inline'>&ensp;{{ e.job_Location }}</small>
+                            </div>
+
+                        </div>
+
+                        <div id='empJobBody'>
+                            <p>{{ e.job_Description|safe|linebreaks }}</p>
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class='text-muted'>No employers added yet. Add one from the Django admin panel.</p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</article>
+{% endblock content %}

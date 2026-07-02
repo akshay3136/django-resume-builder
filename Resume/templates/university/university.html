@@ -1,0 +1,46 @@
+{% extends 'global/navigation.html' %}
+
+{% load static %}
+
+{% block content %}
+<!-- University List -->
+<article class='container py-3'>
+
+    <section class='row bg-light' id='universityList'>
+
+        <div class='col-12'>
+
+            <h4 id='eduHeader'>Education</h4>
+
+            {% if education.exists %}
+
+                {% for u in education.all %}
+
+                    <div class='my-3' id='eduUniHeader'>
+
+                        <h5 class='mb-0'>{{ u.uni_Degree }}</h5>
+                        <p class='mb-0'>{{ u.uni_Name }}</p>
+                        <small class='text-muted'>{{ u.uni_Duration }}</small>
+
+                        <div class='my-2' id='eduUniBody'>
+                            {{ u.uni_Description|safe }}
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class='text-muted'>No education records added yet. Add one from the Django admin panel.</p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</article>
+{% endblock content %}

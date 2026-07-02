@@ -1,0 +1,25 @@
+{% extends 'global/navigation.html' %}
+
+{% load static %}
+
+{% block content %}
+<!-- Skill Detail -->
+<article class='container py-3'>
+
+    <section class='row bg-light' id='skillDetail'>
+
+        <div class='col-12'>
+
+            <h4 id='skillHeader'>{{ skill.skill_Name }}</h4>
+            <p class='text-muted'>{{ skill.reference }}</p>
+
+            <div id='skillBody'>
+                {{ skill.skill_Description|safe|linebreaks }}
+            </div>
+
+        </div>
+
+    </section>
+
+</article>
+{% endblock content %}
